@@ -12,15 +12,21 @@
       const day = String(d.getDate()).padStart(2, "0");
       const hh = String(d.getHours()).padStart(2, "0");
       const mm = String(d.getMinutes()).padStart(2, "0");
+
       const hoje = `${y}-${m}-${day}`;
-      const horaAtual = `${hh}:${mm} `
+      const horaAtual = `${hh}:${mm}`;
+
+      const urlAtual = new URLSearchParams(window.location.search);
+      const posto = urlAtual.get("posto") || "1 Ten";
+      const nome = urlAtual.get("nome") || "Duarte";
+      const falta = urlAtual.get("falta") || "Sim";
 
       const params = new URLSearchParams({
         "usp": "pp_url",
         "entry.1323198765": `${hoje} ${horaAtual}`,
-        "entry.663553941": "1 Ten",
-        "entry.1756037558": "Duarte",
-        "entry.830500863": "Sim"
+        "entry.663553941": posto,
+        "entry.1756037558": nome,
+        "entry.830500863": falta
       });
 
       const formBase = "https://docs.google.com/forms/d/e/1FAIpQLSfmmZ0z9Z8sdLygD7bSiZGo4cj4jnETFsW8RoPYXl3oiJzQSQ/viewform";
@@ -29,6 +35,6 @@
   </script>
 </head>
 <body>
-  <p>Redirecionando para o formulário...</p>
+  <p>A redirecionar para o formulário...</p>
 </body>
 </html>
