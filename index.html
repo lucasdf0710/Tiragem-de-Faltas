@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiragem de Faltas</title>
+  <script>
+    (function () {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      const hoje = `${y}-${m}-${day}`;
+
+      const params = new URLSearchParams({
+        "usp": "pp_url",
+        "entry.1323198765": `${hoje} 08:00`,
+        "entry.663553941": "1 Ten",
+        "entry.1756037558": "Duarte",
+        "entry.830500863": "Sim"
+      });
+
+      const formBase = "https://docs.google.com/forms/d/e/1FAIpQLSfmmZ0z9Z8sdLygD7bSiZGo4cj4jnETFsW8RoPYXl3oiJzQSQ/viewform";
+      window.location.replace(`${formBase}?${params.toString()}`);
+    })();
+  </script>
+</head>
+<body>
+  <p>Redirecionando para o formulário...</p>
+</body>
+</html>
